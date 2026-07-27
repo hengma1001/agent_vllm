@@ -3,11 +3,11 @@ requires = ["flit_core >=2,<4"]
 build-backend = "flit_core.buildapi"
 
 [project]
-name =  "py-project-toml"
+name =  "agent-vllm"
 authors = [
     {name = "Heng Ma", email = "heng.ma@anl.gov"},
 ]
-description = "Sample Python Project for creating a new Python Module"
+description = "Run LLM agents and structured outputs on vLLM (served, offline, or remote OpenAI-compatible)."
 readme = "README.md"
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -20,10 +20,16 @@ classifiers = [
 ]
 requires-python = ">=3.10.1"
 dynamic = ["version"]
+dependencies = [
+    "openai",
+    "pydantic>=2",
+    "pydantic-ai-slim",
+    "pyyaml",
+]
 
 [project.optional-dependencies]
-spark = [
-    "pyspark>=3.0.0"
+vllm = [
+    "vllm"
 ]
 test = [
     "bandit[toml]==1.7.5",
@@ -46,12 +52,12 @@ test = [
 ]
 
 [project.urls]
-Documentation = "https://github.com/microsoft/python-package-template/tree/main#readme"
-Source = "https://github.com/microsoft/python-package-template"
-Tracker = "https://github.com/microsoft/python-package-template/issues"
+Documentation = "https://github.com/hengma1001/agent_vllm/tree/main#readme"
+Source = "https://github.com/hengma1001/agent_vllm"
+Tracker = "https://github.com/hengma1001/agent_vllm/issues"
 
 [tool.flit.module]
-name = "python_package"
+name = "llm_agent"
 
 [tool.bandit]
 exclude_dirs = ["build","dist","tests","scripts"]
@@ -97,12 +103,13 @@ exclude = [
     "**/node_modules",
     "**/__pycache__",
 ]
-venv = "env37"
+venvPath = "."
+venv = ".venv"
 
 reportMissingImports = true
 reportMissingTypeStubs = false
 
-pythonVersion = "3.7"
+pythonVersion = "3.10"
 pythonPlatform = "Linux"
 
 executionEnvironments = [
