@@ -1,0 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+
+# Unified PyTorch ecosystem pins for recent vLLM
+torch==2.6.0
+torchvision==0.21.0
+torchaudio==2.6.0
+
+# Pin the target engine
+vllm==0.20.1

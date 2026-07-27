@@ -1,7 +1,12 @@
+"""Offline pydantic-ai agent (in-process vLLM) with a conditional web-search tool.
+
+No server required -- the model is loaded directly with ``vllm.LLM``.
+"""
+
 from pydantic_ai import Agent, RunContext, WebSearchTool
 from pydantic_ai.capabilities import NativeTool
-from pydantic_ai.models.outlines import OutlinesModel
-from vllm import LLM
+
+from llm_agent import OfflineConfig, get_offline_model
 
 
 async def prepared_web_search(ctx: RunContext[dict]) -> WebSearchTool | None:
@@ -13,10 +18,10 @@ async def prepared_web_search(ctx: RunContext[dict]) -> WebSearchTool | None:
     )
 
 
-model = OutlinesModel.from_vllm_offline(LLM("Qwen/Qwen3-8B"))
+config = OfflineConfig(model="Qwen/Qwen3-8B")
 
 agent = Agent(
-    model,
+    get_offline_model(config),
     capabilities=[NativeTool(prepared_web_search)],
     deps_type=dict,
 )

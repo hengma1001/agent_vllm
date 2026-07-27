@@ -1,6 +1,12 @@
+"""Extract typed data with pydantic-ai over a served vLLM model.
+
+Start the server first, e.g. ``vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000``.
+"""
+
 from pydantic import BaseModel
 from pydantic_ai import Agent
-from pydantic_ai.models.openai import OpenAIModel
+
+from llm_agent import ServerConfig, get_served_model
 
 
 # 1. Define your strict data schema
@@ -10,17 +16,10 @@ class UserProfile(BaseModel):
     occupation: str
 
 
-# 2. Connect to your local vLLM instance (running on port 8000)
-# This maps as a drop-in OpenAI-compatible replacement
-model = OpenAIModel(
-    model_name="Qwen/Qwen2.5-7B-Instruct",
-    base_url="http://localhost:8000/v1",
-    api_key="EMPTY",  # vLLM doesn't usually need a key for local hosting
-)
+# 2. Point a pydantic-ai model at the local vLLM server (drop-in OpenAI replacement)
+config = ServerConfig(model="Qwen/Qwen2.5-7B-Instruct")
+agent = Agent(get_served_model(config), result_type=UserProfile)
 
-# 3. Create the agent
-agent = Agent(model, result_type=UserProfile)
-
-# 4. Run the query
+# 3. Run the query
 result = agent.run_sync("Extract John Doe's information. He is 30 years old and a Software Engineer.")
 print(result.data)
